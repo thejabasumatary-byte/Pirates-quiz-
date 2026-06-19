@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Grand Line Q&A Adventure</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#061826,#0d2d44);
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:20px;
+    background:rgba(0,0,0,0.4);
+    border-bottom:2px solid gold;
+}
+
+header h1{
+    color:gold;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:#13293d;
+    padding:20px;
+    margin:15px 0;
+    border-radius:15px;
+    border-left:5px solid gold;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:10px;
+    border:none;
+}
+
+button{
+    margin-top:10px;
+    padding:10px 15px;
+    background:gold;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:10px;
+}
+
+.result{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+#final{
+    display:none;
+    text-align:center;
+    padding:40px;
+    background:#0b1b2a;
+    border-radius:20px;
+    margin-top:20px;
+    border:2px solid gold;
+}
+
+#final h2{
+    color:gold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🏴‍☠️ Grand Line Q&A Adventure</h1>
+    <p>Prove you are a true One Piece fan!</p>
+</header>
+
+<div class="container">
+
+<div id="quiz"></div>
+
+<div id="final">
+    <h2>🎉 Congratulations Captain!</h2>
+    <p>You are a TRUE One Piece fan of the Grand Line 🏴‍☠️⚓</p>
+    <p>🏆 Reward: You unlocked the title <b>"King of Pirate Knowledge"</b></p>
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+{
+q:"Who is the captain of the Straw Hat Pirates?",
+a:"luffy"
+},
+{
+q:"What is Luffy's Devil Fruit called?",
+a:"gum gum fruit"
+},
+{
+q:"How many types of Haki are there?",
+a:"3"
+},
+{
+q:"Who is the swordsman of Straw Hat crew?",
+a:"zoro"
+},
+{
+q:"What is the name of Luffy’s final transformation?",
+a:"gear 5"
+},
+{
+q:"What is the goal of Luffy?",
+a:"become pirate king"
+},
+{
+q:"What is Zoro’s dream?",
+a:"become world's greatest swordsman"
+},
+{
+q:"What is the Grand Line?",
+a:"dangerous sea route"
+},
+{
+q:"Who is Luffy’s brother from Whitebeard’s crew?",
+a:"ace"
+},
+{
+q:"What is One Piece?",
+a:"treasure"
+}
+];
+
+let score = 0;
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item,index)=>{
+
+const box = document.createElement("div");
+box.className = "card";
+
+box.innerHTML = `
+    <h3>Q${index+1}: ${item.q}</h3>
+    <input id="ans${index}" placeholder="Your answer...">
+    <button onclick="check(${index})">Check Answer</button>
+    <div class="result" id="res${index}"></div>
+`;
+
+quiz.appendChild(box);
+
+});
+
+function check(i){
+
+const input = document.getElementById("ans"+i).value.toLowerCase();
+const res = document.getElementById("res"+i);
+
+if(input === questions[i].a){
+    res.innerHTML = "✔ Correct! You know the Grand Line well!";
+    res.style.color = "lightgreen";
+
+    if(!res.dataset.done){
+        score++;
+        res.dataset.done = true;
+    }
+
+} else {
+    res.innerHTML = "❌ Wrong! Try again, pirate!";
+    res.style.color = "red";
+}
+
+checkFinish();
+}
+
+function checkFinish(){
+
+if(score === questions.length){
+    document.getElementById("final").style.display = "block";
+    window.scrollTo(0,document.body.scrollHeight);
+}
+
+}
+
+</script>
+
+</body>
+</html>
